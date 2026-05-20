@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Harbor - Operation Detail</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "background": "#f7f9fb",
+                      "on-secondary-fixed": "#0b1c30",
+                      "outline-variant": "#c3c6d7",
+                      "inverse-surface": "#2d3133",
+                      "on-secondary-fixed-variant": "#38485d",
+                      "tertiary": "#943700",
+                      "on-tertiary-container": "#ffede6",
+                      "on-surface-variant": "#434655",
+                      "on-error-container": "#93000a",
+                      "surface-bright": "#f7f9fb",
+                      "surface-container-highest": "#e0e3e5",
+                      "on-error": "#ffffff",
+                      "primary-fixed-dim": "#b4c5ff",
+                      "surface-container-low": "#f2f4f6",
+                      "tertiary-fixed": "#ffdbcd",
+                      "on-primary-fixed": "#00174b",
+                      "on-tertiary-fixed": "#360f00",
+                      "error": "#ba1a1a",
+                      "surface-container-lowest": "#ffffff",
+                      "on-primary": "#ffffff",
+                      "error-container": "#ffdad6",
+                      "on-primary-fixed-variant": "#003ea8",
+                      "surface-dim": "#d8dadc",
+                      "surface-container-high": "#e6e8ea",
+                      "outline": "#737686",
+                      "on-tertiary": "#ffffff",
+                      "on-secondary-container": "#54647a",
+                      "on-surface": "#191c1e",
+                      "on-background": "#191c1e",
+                      "tertiary-fixed-dim": "#ffb596",
+                      "secondary-container": "#d0e1fb",
+                      "surface-variant": "#e0e3e5",
+                      "surface-container": "#eceef0",
+                      "surface": "#f7f9fb",
+                      "inverse-on-surface": "#eff1f3",
+                      "tertiary-container": "#bc4800",
+                      "secondary-fixed-dim": "#b7c8e1",
+                      "secondary-fixed": "#d3e4fe",
+                      "primary-container": "#2563eb",
+                      "surface-tint": "#0053db",
+                      "on-tertiary-fixed-variant": "#7d2d00",
+                      "secondary": "#505f76",
+                      "inverse-primary": "#b4c5ff",
+                      "primary": "#004ac6",
+                      "primary-fixed": "#dbe1ff",
+                      "on-secondary": "#ffffff",
+                      "on-primary-container": "#eeefff",
+                      "success-bg": "#ECFDF5",
+                      "success-text": "#10B981"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "sidebar-width": "260px",
+                      "stack-sm": "8px",
+                      "base": "4px",
+                      "container-padding": "24px",
+                      "stack-md": "16px",
+                      "stack-lg": "24px",
+                      "gutter": "16px"
+              },
+              "fontFamily": {
+                      "body-sm": ["Inter"],
+                      "headline-sm": ["Inter"],
+                      "mono": ["JetBrains Mono"],
+                      "body-md": ["Inter"],
+                      "label-sm": ["Inter"],
+                      "label-md": ["Inter"],
+                      "headline-lg": ["Inter"],
+                      "headline-md": ["Inter"],
+                      "body-lg": ["Inter"]
+              },
+              "fontSize": {
+                      "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                      "headline-sm": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                      "mono": ["13px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "label-sm": ["11px", {"lineHeight": "14px", "fontWeight": "500"}],
+                      "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                      "headline-lg": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                      "headline-md": ["20px", {"lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+              }
+            }
+          }
+        }
+      </script>
+</head>
+<body class="bg-background font-body-md text-on-surface flex min-h-screen">
+<!-- SideNavBar -->
+<nav class="bg-surface dark:bg-surface-container-low w-sidebar-width h-screen fixed left-0 top-0 border-r border-outline-variant dark:border-outline flex flex-col py-container-padding z-50">
+<div class="px-container-padding mb-stack-lg">
+<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed">Harbor</h1>
+<p class="font-body-sm text-body-sm text-secondary">Infrastructure Control</p>
+</div>
+<ul class="flex-1 flex flex-col gap-base">
+<li>
+<a class="text-secondary dark:text-on-secondary-fixed-variant flex items-center gap-stack-md py-stack-sm px-container-padding hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors duration-200 cursor-pointer active:opacity-80 transition-opacity" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">dashboard</span>
+<span class="font-body-md text-body-md">Dashboard</span>
+</a>
+</li>
+<li>
+<a class="text-secondary dark:text-on-secondary-fixed-variant flex items-center gap-stack-md py-stack-sm px-container-padding hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors duration-200 cursor-pointer active:opacity-80 transition-opacity" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">dns</span>
+<span class="font-body-md text-body-md">Servers</span>
+</a>
+</li>
+<li>
+<a class="text-secondary dark:text-on-secondary-fixed-variant flex items-center gap-stack-md py-stack-sm px-container-padding hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors duration-200 cursor-pointer active:opacity-80 transition-opacity" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">folder</span>
+<span class="font-body-md text-body-md">Projects</span>
+</a>
+</li>
+<li>
+<a class="bg-secondary-container dark:bg-on-secondary-fixed-variant text-primary dark:text-primary-fixed-dim border-l-2 border-primary dark:border-primary-fixed-dim flex items-center gap-stack-md py-stack-sm px-container-padding hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors duration-200 cursor-pointer active:opacity-80 transition-opacity" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">terminal</span>
+<span class="font-body-md text-body-md font-bold">Operations</span>
+</a>
+</li>
+<li>
+<a class="text-secondary dark:text-on-secondary-fixed-variant flex items-center gap-stack-md py-stack-sm px-container-padding hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors duration-200 cursor-pointer active:opacity-80 transition-opacity" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">settings</span>
+<span class="font-body-md text-body-md">Settings</span>
+</a>
+</li>
+</ul>
+<div class="px-container-padding mt-auto">
+<button class="w-full bg-primary-container text-on-primary py-stack-sm rounded-DEFAULT font-label-md text-label-md hover:opacity-90 transition-opacity cursor-pointer">Upgrade Plan</button>
+</div>
+</nav>
+<!-- Main Content Area Wrapper -->
+<div class="ml-sidebar-width flex-1 flex flex-col min-h-screen w-[calc(100%-260px)]">
+<!-- TopAppBar -->
+<header class="bg-surface-bright dark:bg-surface-container docked full-width top-0 sticky z-40 border-b border-outline-variant dark:border-outline flex justify-between items-center h-16 px-container-padding">
+<div class="flex items-center gap-stack-sm">
+<a class="text-on-surface-variant hover:text-on-surface flex items-center" href="#">
+<span class="material-symbols-outlined">arrow_back</span>
+</a>
+<h2 class="font-headline-sm text-headline-sm text-primary dark:text-primary-fixed-dim font-bold">Operation: Deploy harbor-frontend</h2>
+</div>
+<div class="flex items-center gap-stack-md">
+<button class="text-on-surface-variant hover:bg-surface-container-highest rounded-full p-2 transition-all">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:bg-surface-container-highest rounded-full p-2 transition-all">
+<span class="material-symbols-outlined">help_outline</span>
+</button>
+<img alt="Admin Avatar" class="w-8 h-8 rounded-full border border-outline-variant" data-alt="A close up headshot of a professional systems administrator in a modern, brightly lit office environment. The lighting is soft and even, highlighting a calm and focused expression, reflecting a professional corporate modern aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBThmpQOFwsxGLWqgvxRaXcwGJ1hGqG9ITMW2tELL723XVXukCdWgtTC2gTJljjBtOg95JQbQ4TcTDDSwVzOPiL0mB6l_7XdpnzZ7MoLWtLDWWdBtOhjw-7YAh8luxKwBPabsTOtyr491dKQiJNDD6d60objXyrU76rw1v5yGZBgLWHhbX0sLtpf4qEpCuQzwrsZz8ejEghj5jtEv15k1rBvmMSgQxBgWxDcMfmEoBT_QQQ50VCneG8NjMvRi8jDCnx1NXD7Z5ObRmh"/>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 p-container-padding flex flex-col gap-stack-lg max-w-7xl mx-auto w-full">
+<!-- Header Metrics Grid -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter bg-surface-container-lowest border border-outline-variant rounded-lg p-stack-md">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-secondary uppercase mb-1">Status</span>
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-success-text"></span>
+<span class="font-headline-sm text-headline-sm text-success-text bg-success-bg px-2 py-1 rounded-DEFAULT inline-flex">Success</span>
+</div>
+</div>
+<div class="flex flex-col border-l border-outline-variant pl-stack-md">
+<span class="font-label-md text-label-md text-secondary uppercase mb-1">Target Server</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">web-node-01.harbor.internal</span>
+</div>
+<div class="flex flex-col border-l border-outline-variant pl-stack-md">
+<span class="font-label-md text-label-md text-secondary uppercase mb-1">Duration</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">0m 42s</span>
+</div>
+<div class="flex flex-col border-l border-outline-variant pl-stack-md">
+<span class="font-label-md text-label-md text-secondary uppercase mb-1">Started At</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">Oct 24, 14:32:01 UTC</span>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter flex-1">
+<!-- Timeline Section (Span 4) -->
+<div class="lg:col-span-4 bg-surface-container-lowest border border-outline-variant rounded-lg p-stack-lg flex flex-col">
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-stack-md">Execution Steps</h3>
+<div class="relative pl-6 flex-1 border-l border-outline-variant ml-3 space-y-6">
+<!-- Step 1 -->
+<div class="relative">
+<span class="absolute -left-[31px] top-0 w-4 h-4 bg-success-bg border-2 border-success-text rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-[10px] text-success-text font-bold">check</span>
+</span>
+<div class="flex flex-col">
+<span class="font-body-md text-body-md font-semibold text-on-surface">Fetching code</span>
+<span class="font-label-sm text-label-sm text-secondary">14:32:01 - 14:32:05</span>
+</div>
+</div>
+<!-- Step 2 -->
+<div class="relative">
+<span class="absolute -left-[31px] top-0 w-4 h-4 bg-success-bg border-2 border-success-text rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-[10px] text-success-text font-bold">check</span>
+</span>
+<div class="flex flex-col">
+<span class="font-body-md text-body-md font-semibold text-on-surface">Installing dependencies</span>
+<span class="font-label-sm text-label-sm text-secondary">14:32:05 - 14:32:20</span>
+</div>
+</div>
+<!-- Step 3 -->
+<div class="relative">
+<span class="absolute -left-[31px] top-0 w-4 h-4 bg-success-bg border-2 border-success-text rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-[10px] text-success-text font-bold">check</span>
+</span>
+<div class="flex flex-col">
+<span class="font-body-md text-body-md font-semibold text-on-surface">Building assets</span>
+<span class="font-label-sm text-label-sm text-secondary">14:32:20 - 14:32:38</span>
+</div>
+</div>
+<!-- Step 4 -->
+<div class="relative">
+<span class="absolute -left-[31px] top-0 w-4 h-4 bg-success-bg border-2 border-success-text rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-[10px] text-success-text font-bold">check</span>
+</span>
+<div class="flex flex-col">
+<span class="font-body-md text-body-md font-semibold text-on-surface">Reloading Nginx</span>
+<span class="font-label-sm text-label-sm text-secondary">14:32:38 - 14:32:43</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Log Output Area (Span 8) -->
+<div class="lg:col-span-8 bg-[#1e1e1e] rounded-lg border border-outline-variant flex flex-col overflow-hidden shadow-[0_4px_12px_rgba(0,0,0,0.05)]">
+<div class="bg-[#2d2d2d] px-stack-md py-stack-sm flex justify-between items-center border-b border-[#3d3d3d]">
+<span class="font-label-md text-label-md text-outline-variant">Terminal Output</span>
+<div class="flex gap-2">
+<button class="text-outline-variant hover:text-white transition-colors" title="Copy Logs">
+<span class="material-symbols-outlined text-sm">content_copy</span>
+</button>
+<button class="text-outline-variant hover:text-white transition-colors" title="Download Logs">
+<span class="material-symbols-outlined text-sm">download</span>
+</button>
+</div>
+</div>
+<div class="p-stack-md overflow-y-auto font-mono text-mono text-[#d4d4d4] flex-1 min-h-[400px]">
+<pre class="whitespace-pre-wrap break-words"><span class="text-[#569cd6]">[14:32:01]</span> INFO: Starting deployment operation for 'harbor-frontend'.
+<span class="text-[#569cd6]">[14:32:01]</span> INFO: Connecting to target web-node-01.harbor.internal...
+<span class="text-[#569cd6]">[14:32:02]</span> SUCCESS: Connected securely.
+<span class="text-[#569cd6]">[14:32:02]</span> INFO: --- Step 1: Fetching code ---
+<span class="text-[#569cd6]">[14:32:02]</span> EXEC: git fetch origin main
+<span class="text-[#569cd6]">[14:32:04]</span> EXEC: git reset --hard origin/main
+<span class="text-[#569cd6]">[14:32:05]</span> SUCCESS: HEAD is now at 8f3a9b2 Update dashboard layout
+<span class="text-[#569cd6]">[14:32:05]</span> INFO: --- Step 2: Installing dependencies ---
+<span class="text-[#569cd6]">[14:32:06]</span> EXEC: npm ci --prefer-offline --no-audit
+<span class="text-[#569cd6]">[14:32:18]</span> OUT: added 142 packages, and audited 143 packages in 12s
+<span class="text-[#569cd6]">[14:32:20]</span> SUCCESS: Dependencies installed.
+<span class="text-[#569cd6]">[14:32:20]</span> INFO: --- Step 3: Building assets ---
+<span class="text-[#569cd6]">[14:32:21]</span> EXEC: npm run build
+<span class="text-[#569cd6]">[14:32:25]</span> OUT: vite v4.4.9 building for production...
+<span class="text-[#569cd6]">[14:32:35]</span> OUT: ✓ 184 modules transformed.
+<span class="text-[#569cd6]">[14:32:37]</span> OUT: dist/index.html                 0.42 kB │ gzip:  0.28 kB
+<span class="text-[#569cd6]">[14:32:37]</span> OUT: dist/assets/index-c8a9b1d2.css  12.45 kB │ gzip:  3.12 kB
+<span class="text-[#569cd6]">[14:32:37]</span> OUT: dist/assets/index-a4f5c6e7.js  145.89 kB │ gzip: 45.67 kB
+<span class="text-[#569cd6]">[14:32:38]</span> SUCCESS: Build completed in 17s.
+<span class="text-[#569cd6]">[14:32:38]</span> INFO: --- Step 4: Reloading Nginx ---
+<span class="text-[#569cd6]">[14:32:39]</span> EXEC: sudo systemctl reload nginx
+<span class="text-[#569cd6]">[14:32:42]</span> SUCCESS: Nginx reloaded successfully.
+<span class="text-[#569cd6]">[14:32:43]</span> INFO: Deployment operation 'harbor-frontend' completed successfully.
+</pre>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Harbor - Project: Harbor Admin</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "background": "#f7f9fb",
+                        "on-secondary-fixed": "#0b1c30",
+                        "outline-variant": "#c3c6d7",
+                        "inverse-surface": "#2d3133",
+                        "on-secondary-fixed-variant": "#38485d",
+                        "tertiary": "#943700",
+                        "on-tertiary-container": "#ffede6",
+                        "on-surface-variant": "#434655",
+                        "on-error-container": "#93000a",
+                        "surface-bright": "#f7f9fb",
+                        "surface-container-highest": "#e0e3e5",
+                        "on-error": "#ffffff",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "surface-container-low": "#f2f4f6",
+                        "tertiary-fixed": "#ffdbcd",
+                        "on-primary-fixed": "#00174b",
+                        "on-tertiary-fixed": "#360f00",
+                        "error": "#ba1a1a",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "surface-dim": "#d8dadc",
+                        "surface-container-high": "#e6e8ea",
+                        "outline": "#737686",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-container": "#54647a",
+                        "on-surface": "#191c1e",
+                        "on-background": "#191c1e",
+                        "tertiary-fixed-dim": "#ffb596",
+                        "secondary-container": "#d0e1fb",
+                        "surface-variant": "#e0e3e5",
+                        "surface-container": "#eceef0",
+                        "surface": "#f7f9fb",
+                        "inverse-on-surface": "#eff1f3",
+                        "tertiary-container": "#bc4800",
+                        "secondary-fixed-dim": "#b7c8e1",
+                        "secondary-fixed": "#d3e4fe",
+                        "primary-container": "#2563eb",
+                        "surface-tint": "#0053db",
+                        "on-tertiary-fixed-variant": "#7d2d00",
+                        "secondary": "#505f76",
+                        "inverse-primary": "#b4c5ff",
+                        "primary": "#004ac6",
+                        "primary-fixed": "#dbe1ff",
+                        "on-secondary": "#ffffff",
+                        "on-primary-container": "#eeefff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "sidebar-width": "260px",
+                        "stack-sm": "8px",
+                        "base": "4px",
+                        "container-padding": "24px",
+                        "stack-md": "16px",
+                        "stack-lg": "24px",
+                        "gutter": "16px"
+                    },
+                    "fontFamily": {
+                        "body-sm": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "mono": ["JetBrains Mono"],
+                        "body-md": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+                        "headline-sm": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+                        "mono": ["13px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "label-sm": ["11px", { "lineHeight": "14px", "fontWeight": "500" }],
+                        "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+                        "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "headline-md": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined[data-weight="fill"] {
+            font-variation-settings: 'FILL' 1;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md h-screen flex overflow-hidden">
+<!-- SideNavBar -->
+<nav class="bg-surface border-r border-outline-variant w-sidebar-width h-screen fixed left-0 top-0 flex flex-col py-container-padding z-50">
+<div class="px-container-padding mb-stack-lg">
+<div class="flex items-center gap-stack-sm">
+<span class="material-symbols-outlined text-primary text-[32px]">anchor</span>
+<div class="flex flex-col">
+<span class="font-headline-md text-headline-md font-bold text-primary">Harbor</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Infrastructure Control</span>
+</div>
+</div>
+</div>
+<ul class="flex flex-col gap-base flex-1">
+<li>
+<a class="text-secondary flex items-center gap-stack-md py-stack-sm px-container-padding hover:bg-surface-container-high transition-colors duration-200 cursor-pointer active:opacity-80" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-body-md text-body-md">Dashboard</span>
+</a>
+</li>
+<li>
+<a class="text-secondary flex items-center gap-stack-md py-stack-sm px-container-padding hover:bg-surface-container-high transition-colors duration-200 cursor-pointer active:opacity-80" href="#">
+<span class="material-symbols-outlined" data-icon="dns">dns</span>
+<span class="font-body-md text-body-md">Servers</span>
+</a>
+</li>
+<li>
+<a class="bg-secondary-container text-primary border-l-2 border-primary flex items-center gap-stack-md py-stack-sm px-container-padding hover:bg-surface-container-high transition-colors duration-200 cursor-pointer active:opacity-80" href="#">
+<span class="material-symbols-outlined" data-icon="folder" data-weight="fill">folder</span>
+<span class="font-body-md text-body-md font-bold">Projects</span>
+</a>
+</li>
+<li>
+<a class="text-secondary flex items-center gap-stack-md py-stack-sm px-container-padding hover:bg-surface-container-high transition-colors duration-200 cursor-pointer active:opacity-80" href="#">
+<span class="material-symbols-outlined" data-icon="terminal">terminal</span>
+<span class="font-body-md text-body-md">Operations</span>
+</a>
+</li>
+<li>
+<a class="text-secondary flex items-center gap-stack-md py-stack-sm px-container-padding hover:bg-surface-container-high transition-colors duration-200 cursor-pointer active:opacity-80" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-body-md text-body-md">Settings</span>
+</a>
+</li>
+</ul>
+<div class="px-container-padding mt-auto pt-stack-md border-t border-outline-variant">
+<button class="w-full bg-surface-container-high text-on-surface font-label-md text-label-md py-stack-sm rounded hover:bg-surface-container-highest transition-colors flex items-center justify-center gap-stack-sm">
+<span class="material-symbols-outlined text-[16px]">rocket_launch</span>
+                Upgrade Plan
+            </button>
+<div class="flex items-center gap-stack-sm mt-stack-md cursor-pointer hover:opacity-80 transition-opacity">
+<img alt="User profile" class="w-8 h-8 rounded-full border border-outline-variant" data-alt="A small circular profile picture showing a professional male avatar against a neutral background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDEMa6KUBM9J9fJ0woVMcuTrE8DU2OR5BdcFDn98etsnm4F9DdJb230qbUbacIrTbqUmWcWLgDQIWcXKKnNNBXb7n4bJroguQQKlFJUnxhxWoteuS7lJFX2jsUpjZFeNKbYQgDu4faO2EnVoMnkbW1ARFAj_-TYM7i7gNeAZISCHZZqnXGHKZr6LjH3aGRtTBU2vL5oRB04axniARWlTftpUiw7jciy2sBKop30kgv098VrgIca0AkJ6LuZKYaZTFtcY8J0GX7rut3l"/>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface">Admin User</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Free Tier</span>
+</div>
+</div>
+</div>
+</nav>
+<!-- Main Content Area -->
+<div class="ml-sidebar-width flex-1 flex flex-col h-full overflow-hidden">
+<!-- TopAppBar -->
+<header class="bg-surface-bright border-b border-outline-variant full-width top-0 sticky z-40 flex justify-between items-center h-16 px-container-padding">
+<div class="flex items-center gap-stack-sm text-primary font-headline-sm text-headline-sm font-bold">
+<span class="material-symbols-outlined">folder</span>
+                Project: Harbor Admin
+            </div>
+<div class="flex flex-1 max-w-md mx-stack-lg relative hidden md:flex">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="w-full bg-surface border border-outline-variant rounded-full py-2 pl-10 pr-4 font-body-sm text-body-sm text-on-surface focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/10 transition-all" placeholder="Search resources..." type="text"/>
+</div>
+<div class="flex items-center gap-stack-md">
+<button class="bg-surface border border-outline-variant text-on-surface-variant w-10 h-10 rounded-full flex items-center justify-center hover:bg-surface-container-highest transition-all scale-95 active:scale-100">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="bg-surface border border-outline-variant text-on-surface-variant w-10 h-10 rounded-full flex items-center justify-center hover:bg-surface-container-highest transition-all scale-95 active:scale-100">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+</button>
+<div class="h-6 w-[1px] bg-outline-variant mx-stack-sm hidden md:block"></div>
+<button class="bg-surface border border-outline-variant text-secondary font-label-md text-label-md px-4 py-2 rounded hover:bg-surface-container-highest transition-all scale-95 active:scale-100 hidden md:block">
+                    Add Server
+                </button>
+<button class="bg-primary-container text-on-primary font-label-md text-label-md px-4 py-2 rounded shadow-sm hover:bg-primary transition-all scale-95 active:scale-100 flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">rocket_launch</span>
+                    Deploy
+                </button>
+</div>
+</header>
+<!-- Scrollable Canvas -->
+<main class="flex-1 overflow-y-auto p-container-padding bg-background">
+<div class="max-w-7xl mx-auto space-y-gutter">
+<!-- Summary Header (Bento Style) -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- Main Identity -->
+<div class="col-span-12 md:col-span-8 bg-surface border border-outline-variant rounded-lg p-stack-lg flex flex-col justify-between">
+<div>
+<div class="flex items-center gap-3 mb-2">
+<span class="bg-[#EFF6FF] text-primary p-2 rounded-lg">
+<span class="material-symbols-outlined">language</span>
+</span>
+<div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface">harbor-admin-ui</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Static Web App • Node.js</p>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-3 gap-4 mt-stack-lg pt-stack-md border-t border-outline-variant">
+<div>
+<span class="block font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mb-1">Domain</span>
+<a class="font-body-md text-body-md text-primary hover:underline flex items-center gap-1" href="#">admin.harbor.io <span class="material-symbols-outlined text-[14px]">open_in_new</span></a>
+</div>
+<div>
+<span class="block font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mb-1">Server</span>
+<a class="font-body-md text-body-md text-on-surface hover:text-primary flex items-center gap-1" href="#"><span class="w-2 h-2 rounded-full bg-[#10B981]"></span> srv-nyc-01</a>
+</div>
+<div>
+<span class="block font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mb-1">Repository</span>
+<span class="font-mono text-mono text-on-surface flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">code</span> main
+                                </span>
+</div>
+</div>
+</div>
+<!-- Deploy Status -->
+<div class="col-span-12 md:col-span-4 bg-surface border border-outline-variant rounded-lg p-stack-lg flex flex-col justify-between relative overflow-hidden">
+<div class="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-bl-full -mr-8 -mt-8 pointer-events-none"></div>
+<div>
+<h3 class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">update</span> Last Deployment
+                            </h3>
+<div class="flex items-end gap-3 mb-2">
+<span class="material-symbols-outlined text-[#10B981] text-[32px]">check_circle</span>
+<div>
+<span class="block font-headline-sm text-headline-sm text-on-surface">Successful</span>
+<span class="block font-body-sm text-body-sm text-on-surface-variant">2 hours ago by Admin User</span>
+</div>
+</div>
+</div>
+<div class="mt-stack-md flex gap-3">
+<button class="flex-1 bg-primary-container text-on-primary font-label-md text-label-md py-2 rounded hover:bg-primary transition-colors flex items-center justify-center gap-2">
+                                Deploy Now
+                            </button>
+<button class="px-3 bg-surface border border-outline-variant text-on-surface-variant rounded hover:bg-surface-container-highest transition-colors" title="View Logs">
+<span class="material-symbols-outlined">receipt_long</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Detail Panels Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter">
+<!-- Environment Variables -->
+<div class="bg-surface border border-outline-variant rounded-lg p-stack-md">
+<div class="flex justify-between items-center mb-stack-md">
+<h3 class="font-headline-sm text-headline-sm text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-outline">key</span> Environment Variables
+                            </h3>
+<div class="flex gap-2">
+<button class="text-primary hover:bg-primary/5 px-2 py-1 rounded font-label-md text-label-md transition-colors">Edit</button>
+<button class="text-primary hover:bg-primary/5 px-2 py-1 rounded font-label-md text-label-md transition-colors flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">add</span> Add</button>
+</div>
+</div>
+<div class="border border-outline-variant rounded bg-background overflow-hidden">
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface-container-low border-b border-outline-variant font-label-sm text-label-sm text-on-surface-variant uppercase">
+<tr>
+<th class="py-2 px-3 font-medium">Key</th>
+<th class="py-2 px-3 font-medium">Value</th>
+</tr>
+</thead>
+<tbody class="font-mono text-mono text-on-surface divide-y divide-outline-variant">
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="py-2 px-3">NODE_ENV</td>
+<td class="py-2 px-3 text-on-surface-variant">production</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="py-2 px-3">API_URL</td>
+<td class="py-2 px-3 text-on-surface-variant">https://api.harbor.io/v1</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="py-2 px-3">DB_PASSWORD</td>
+<td class="py-2 px-3 text-outline">********</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="py-2 px-3">STRIPE_KEY</td>
+<td class="py-2 px-3 text-outline">********</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Infrastructure Services -->
+<div class="flex flex-col gap-gutter">
+<!-- Nginx / Domain -->
+<div class="bg-surface border border-outline-variant rounded-lg p-stack-md flex justify-between items-center">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded bg-[#F1F5F9] flex items-center justify-center border border-outline-variant">
+<span class="material-symbols-outlined text-secondary">router</span>
+</div>
+<div>
+<h4 class="font-label-md text-label-md text-on-surface font-bold">Nginx Routing</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">admin.harbor.io → localhost:3000</p>
+</div>
+</div>
+<button class="text-secondary hover:text-primary transition-colors">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</div>
+<!-- TLS / SSL -->
+<div class="bg-surface border border-outline-variant rounded-lg p-stack-md flex justify-between items-center">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded bg-[#ECFDF5] flex items-center justify-center border border-[#A7F3D0]">
+<span class="material-symbols-outlined text-[#10B981]">lock</span>
+</div>
+<div>
+<h4 class="font-label-md text-label-md text-on-surface font-bold">TLS Certificate</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Let's Encrypt (Auto-renews in 45 days)</p>
+</div>
+</div>
+<button class="text-secondary hover:text-primary transition-colors">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</div>
+<!-- Systemd Service -->
+<div class="bg-surface border border-outline-variant rounded-lg p-stack-md flex justify-between items-center">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded bg-[#EFF6FF] flex items-center justify-center border border-[#BFDBFE]">
+<span class="material-symbols-outlined text-primary">memory</span>
+</div>
+<div>
+<h4 class="font-label-md text-label-md text-on-surface font-bold">Systemd Service</h4>
+<div class="flex items-center gap-2">
+<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-[#ECFDF5] text-[#10B981] font-label-sm text-[10px]">
+<span class="w-1.5 h-1.5 rounded-full bg-[#10B981]"></span> Active (Running)
+                                        </span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">harbor-admin.service</span>
+</div>
+</div>
+</div>
+<div class="flex gap-2">
+<button class="text-secondary hover:text-primary transition-colors p-1" title="Restart">
+<span class="material-symbols-outlined text-[20px]">restart_alt</span>
+</button>
+<button class="text-secondary hover:text-primary transition-colors p-1" title="Settings">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Server Detail - Harbor</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "background": "#f7f9fb",
+                        "on-secondary-fixed": "#0b1c30",
+                        "outline-variant": "#c3c6d7",
+                        "inverse-surface": "#2d3133",
+                        "on-secondary-fixed-variant": "#38485d",
+                        "tertiary": "#943700",
+                        "on-tertiary-container": "#ffede6",
+                        "on-surface-variant": "#434655",
+                        "on-error-container": "#93000a",
+                        "surface-bright": "#f7f9fb",
+                        "surface-container-highest": "#e0e3e5",
+                        "on-error": "#ffffff",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "surface-container-low": "#f2f4f6",
+                        "tertiary-fixed": "#ffdbcd",
+                        "on-primary-fixed": "#00174b",
+                        "on-tertiary-fixed": "#360f00",
+                        "error": "#ba1a1a",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "surface-dim": "#d8dadc",
+                        "surface-container-high": "#e6e8ea",
+                        "outline": "#737686",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-container": "#54647a",
+                        "on-surface": "#191c1e",
+                        "on-background": "#191c1e",
+                        "tertiary-fixed-dim": "#ffb596",
+                        "secondary-container": "#d0e1fb",
+                        "surface-variant": "#e0e3e5",
+                        "surface-container": "#eceef0",
+                        "surface": "#f7f9fb",
+                        "inverse-on-surface": "#eff1f3",
+                        "tertiary-container": "#bc4800",
+                        "secondary-fixed-dim": "#b7c8e1",
+                        "secondary-fixed": "#d3e4fe",
+                        "primary-container": "#2563eb",
+                        "surface-tint": "#0053db",
+                        "on-tertiary-fixed-variant": "#7d2d00",
+                        "secondary": "#505f76",
+                        "inverse-primary": "#b4c5ff",
+                        "primary": "#004ac6",
+                        "primary-fixed": "#dbe1ff",
+                        "on-secondary": "#ffffff",
+                        "on-primary-container": "#eeefff"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    spacing: {
+                        "sidebar-width": "260px",
+                        "stack-sm": "8px",
+                        "base": "4px",
+                        "container-padding": "24px",
+                        "stack-md": "16px",
+                        "stack-lg": "24px",
+                        "gutter": "16px"
+                    },
+                    fontFamily: {
+                        "body-sm": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "mono": ["JetBrains Mono"],
+                        "body-md": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-lg": ["Inter"]
+                    },
+                    fontSize: {
+                        "body-sm": ["13px", { lineHeight: "18px", fontWeight: "400" }],
+                        "headline-sm": ["16px", { lineHeight: "24px", fontWeight: "600" }],
+                        "mono": ["13px", { lineHeight: "20px", fontWeight: "400" }],
+                        "body-md": ["14px", { lineHeight: "20px", fontWeight: "400" }],
+                        "label-sm": ["11px", { lineHeight: "14px", fontWeight: "500" }],
+                        "label-md": ["12px", { lineHeight: "16px", letterSpacing: "0.02em", fontWeight: "600" }],
+                        "headline-lg": ["24px", { lineHeight: "32px", letterSpacing: "-0.02em", fontWeight: "600" }],
+                        "headline-md": ["20px", { lineHeight: "28px", letterSpacing: "-0.01em", fontWeight: "600" }],
+                        "body-lg": ["16px", { lineHeight: "24px", fontWeight: "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style type="text/tailwindcss">
+        @layer utilities {
+            .progress-bar-container { @apply w-full h-2 bg-surface-container-highest rounded-full overflow-hidden; }
+            .progress-bar-fill { @apply h-full bg-primary-container; }
+            .progress-bar-fill-warning { @apply h-full bg-[#F59E0B]; }
+            .card-base { @apply bg-surface-container-lowest border border-outline-variant rounded-lg p-container-padding; }
+            .table-header { @apply font-label-md text-label-md text-on-surface-variant bg-surface px-4 py-2 text-left uppercase tracking-wider; }
+            .table-cell { @apply font-body-sm text-body-sm text-on-surface px-4 py-3 border-b border-outline-variant/50; }
+            .btn-primary { @apply bg-primary-container text-on-primary font-label-md text-label-md px-4 py-2 rounded-DEFAULT hover:bg-primary transition-colors flex items-center gap-2; }
+            .btn-secondary { @apply bg-surface-container-lowest border border-outline-variant text-on-surface-variant font-label-md text-label-md px-4 py-2 rounded-DEFAULT hover:bg-surface-container-highest transition-colors flex items-center gap-2; }
+            .btn-icon-small { @apply text-on-surface-variant hover:text-primary transition-colors p-1 rounded hover:bg-surface-container-high; }
+            .status-badge-success { @apply bg-[#ECFDF5] text-[#10B981] font-label-sm text-label-sm px-2 py-1 rounded-full flex items-center gap-1; }
+            .status-badge-neutral { @apply bg-surface-container-highest text-on-surface-variant font-label-sm text-label-sm px-2 py-1 rounded-full flex items-center gap-1; }
+            .status-dot-success { @apply w-2 h-2 rounded-full bg-[#10B981]; }
+            .status-dot-danger { @apply w-2 h-2 rounded-full bg-error; }
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex">
+<!-- SideNavBar -->
+<nav class="bg-surface dark:bg-surface-container-low w-sidebar-width h-screen fixed left-0 top-0 border-r border-outline-variant dark:border-outline flex flex-col h-full w-sidebar-width py-container-padding z-50">
+<div class="px-container-padding mb-stack-lg">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-3xl" style="font-variation-settings: 'FILL' 1;">sailing</span>
+<div>
+<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed">Harbor</h1>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Infrastructure Control</p>
+</div>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto font-body-md text-body-md">
+<ul class="flex flex-col gap-1 px-2">
+<li>
+<a class="text-secondary dark:text-on-secondary-fixed-variant flex items-center gap-stack-md py-stack-sm px-4 rounded-lg hover:bg-surface-container-high transition-colors duration-200 cursor-pointer active:opacity-80" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+                        Dashboard
+                    </a>
+</li>
+<li>
+<a class="bg-secondary-container dark:bg-on-secondary-fixed-variant text-primary dark:text-primary-fixed-dim border-l-2 border-primary dark:border-primary-fixed-dim flex items-center gap-stack-md py-stack-sm px-4 rounded-r-lg hover:bg-surface-container-high transition-colors duration-200 cursor-pointer active:opacity-80" href="#">
+<span class="material-symbols-outlined">dns</span>
+                        Servers
+                    </a>
+</li>
+<li>
+<a class="text-secondary dark:text-on-secondary-fixed-variant flex items-center gap-stack-md py-stack-sm px-4 rounded-lg hover:bg-surface-container-high transition-colors duration-200 cursor-pointer active:opacity-80" href="#">
+<span class="material-symbols-outlined">folder</span>
+                        Projects
+                    </a>
+</li>
+<li>
+<a class="text-secondary dark:text-on-secondary-fixed-variant flex items-center gap-stack-md py-stack-sm px-4 rounded-lg hover:bg-surface-container-high transition-colors duration-200 cursor-pointer active:opacity-80" href="#">
+<span class="material-symbols-outlined">terminal</span>
+                        Operations
+                    </a>
+</li>
+<li>
+<a class="text-secondary dark:text-on-secondary-fixed-variant flex items-center gap-stack-md py-stack-sm px-4 rounded-lg hover:bg-surface-container-high transition-colors duration-200 cursor-pointer active:opacity-80" href="#">
+<span class="material-symbols-outlined">settings</span>
+                        Settings
+                    </a>
+</li>
+</ul>
+</div>
+<div class="px-container-padding mt-auto pt-stack-lg border-t border-outline-variant/50">
+<button class="w-full btn-secondary justify-center">
+<span class="material-symbols-outlined text-[18px]">upgrade</span>
+                 Upgrade Plan
+             </button>
+<div class="mt-stack-md flex items-center gap-3">
+<img alt="User profile" class="w-8 h-8 rounded-full" data-alt="A small circular avatar image of a professional system administrator in a well-lit office environment, conveying reliability and expertise." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAxwSN2JnS9bh2-aEGwmPXH90UL8QPT1ou0dS3yT3hv_E-px3A8Q0aeAAfoZzp5RjWom34JoxjU5le_M_VWmn622T4-qZO6BdQ7Ychz8xyy5P7EwSAC_wLkBy2pqnvrXlVfYIZXbZrdwAuXVvX3QbGV0RD6OkbFFdiMJzcnOzow3K_dy6HuNPm07v6FOhwRwv3LzizbuVxfnegUNIDwn4oqCsD902ojo1U7bVKr3E9WEJlZk8jDQ6K2uRcRWh5wQKmBq1LlrF1prpcB"/>
+<div class="flex-1 min-w-0">
+<p class="font-body-sm text-body-sm font-medium text-on-surface truncate">Admin User</p>
+</div>
+</div>
+</div>
+</nav>
+<!-- Main Content Area -->
+<div class="flex-1 ml-[260px] flex flex-col min-h-screen bg-background">
+<!-- TopAppBar -->
+<header class="bg-surface-bright dark:bg-surface-container docked full-width top-0 sticky z-40 border-b border-outline-variant dark:border-outline flex justify-between items-center h-16 px-container-padding">
+<div class="flex items-center gap-4">
+<a class="text-on-surface-variant hover:text-primary transition-colors flex items-center" href="#">
+<span class="material-symbols-outlined">arrow_back</span>
+</a>
+<h2 class="font-headline-sm text-headline-sm text-primary dark:text-primary-fixed-dim">Server: Production-01</h2>
+</div>
+<div class="flex items-center gap-4">
+<button class="btn-primary scale-95 active:scale-100 transition-transform duration-150">
+<span class="material-symbols-outlined text-[18px]">document_scanner</span>
+                    Scan Server
+                </button>
+<div class="h-6 w-px bg-outline-variant mx-2"></div>
+<button class="text-on-surface-variant hover:bg-surface-container-highest dark:hover:bg-inverse-surface rounded-lg transition-all p-2 scale-95 active:scale-100 duration-150">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:bg-surface-container-highest dark:hover:bg-inverse-surface rounded-lg transition-all p-2 scale-95 active:scale-100 duration-150">
+<span class="material-symbols-outlined">help_outline</span>
+</button>
+<img alt="Admin Avatar" class="w-8 h-8 rounded-full border border-outline-variant ml-2" data-alt="A small circular avatar image of a professional system administrator in a well-lit office environment, conveying reliability and expertise." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAx2ftcCn8J4xCPLI5dVno2ICPZY65YUVuTatKuJP0EgyBEmIelBVLlZQrF9iKtWKWBxrM4w9EOoPhGA5oidMa4o431wCgHlrGhSQb-QbKWzojVEiW0v-dvninDFbOiyoYmTwpFqWl1KKEmWgN8GlORvWa-JxMblZ0G9GPqxCAuFhHe1zgpOkpfwPSt8P77UgU9tW-1HH1WurpbFW_8wZAmO_MBgE6b3pNDut9JP0CNgwkaj5M1cguCCqjAG3EYyH4Pb17NcDg8IzWE"/>
+</div>
+</header>
+<!-- Dashboard Content -->
+<main class="flex-1 p-container-padding overflow-y-auto">
+<div class="max-w-7xl mx-auto space-y-stack-lg">
+<!-- Health Summary -->
+<section class="card-base">
+<div class="flex justify-between items-start mb-stack-md">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-1 flex items-center gap-2">
+                                System Health
+                                <span class="status-badge-success">
+<div class="status-dot-success"></div>
+                                    Online
+                                </span>
+</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Last scanned: 2 mins ago • Uptime: 45 days</p>
+</div>
+<div class="font-mono text-mono text-on-surface-variant text-right">
+<span class="block">Load: 0.45, 0.52, 0.48</span>
+<span class="block">IP: 192.168.1.104</span>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- CPU -->
+<div class="bg-surface p-4 rounded border border-outline-variant/50">
+<div class="flex justify-between items-center mb-2">
+<span class="font-label-md text-label-md text-on-surface-variant flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">memory</span> CPU Usage</span>
+<span class="font-mono text-mono font-medium text-on-surface">42%</span>
+</div>
+<div class="progress-bar-container"><div class="progress-bar-fill w-[42%]"></div></div>
+<div class="mt-2 text-right"><span class="font-body-sm text-body-sm text-on-surface-variant">16 Cores</span></div>
+</div>
+<!-- RAM -->
+<div class="bg-surface p-4 rounded border border-outline-variant/50">
+<div class="flex justify-between items-center mb-2">
+<span class="font-label-md text-label-md text-on-surface-variant flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">developer_board</span> RAM Usage</span>
+<span class="font-mono text-mono font-medium text-on-surface">78%</span>
+</div>
+<div class="progress-bar-container"><div class="progress-bar-fill-warning w-[78%]"></div></div>
+<div class="mt-2 flex justify-between items-center">
+<span class="font-label-sm text-label-sm text-[#F59E0B]">Elevated</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">25GB / 32GB</span>
+</div>
+</div>
+<!-- Disk -->
+<div class="bg-surface p-4 rounded border border-outline-variant/50">
+<div class="flex justify-between items-center mb-2">
+<span class="font-label-md text-label-md text-on-surface-variant flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">hard_drive</span> Disk Usage</span>
+<span class="font-mono text-mono font-medium text-on-surface">55%</span>
+</div>
+<div class="progress-bar-container"><div class="progress-bar-fill w-[55%]"></div></div>
+<div class="mt-2 text-right"><span class="font-body-sm text-body-sm text-on-surface-variant">275GB / 500GB</span></div>
+</div>
+</div>
+</section>
+<div class="grid grid-cols-1 xl:grid-cols-2 gap-gutter">
+<!-- Projects Column -->
+<div class="space-y-stack-lg">
+<!-- Projects Table -->
+<section class="card-base overflow-hidden p-0 flex flex-col">
+<div class="p-4 border-b border-outline-variant flex justify-between items-center bg-surface-bright">
+<h3 class="font-headline-sm text-headline-sm text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">folder</span>
+                                    Projects on Server
+                                </h3>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr>
+<th class="table-header w-1/3">Project</th>
+<th class="table-header">Domain</th>
+<th class="table-header text-right">Last Deploy</th>
+</tr>
+</thead>
+<tbody class="bg-surface-container-lowest">
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="table-cell font-medium text-on-surface">Marketing Site</td>
+<td class="table-cell font-mono text-on-surface-variant text-[12px]">example.com</td>
+<td class="table-cell text-right text-on-surface-variant text-[12px]">2h ago</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="table-cell font-medium text-on-surface">API Gateway</td>
+<td class="table-cell font-mono text-on-surface-variant text-[12px]">api.example.com</td>
+<td class="table-cell text-right text-on-surface-variant text-[12px]">1d ago</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="table-cell font-medium text-on-surface border-b-0">Internal Dashboard</td>
+<td class="table-cell font-mono text-on-surface-variant text-[12px] border-b-0">admin.example.com</td>
+<td class="table-cell text-right text-on-surface-variant text-[12px] border-b-0">3d ago</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- Certificates Table -->
+<section class="card-base overflow-hidden p-0 flex flex-col">
+<div class="p-4 border-b border-outline-variant flex justify-between items-center bg-surface-bright">
+<h3 class="font-headline-sm text-headline-sm text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">lock</span>
+                                    Certificates
+                                </h3>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr>
+<th class="table-header">Domain</th>
+<th class="table-header">Expiry</th>
+<th class="table-header text-right">Action</th>
+</tr>
+</thead>
+<tbody class="bg-surface-container-lowest">
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="table-cell font-mono text-on-surface-variant text-[12px]">example.com</td>
+<td class="table-cell">
+<span class="font-label-sm text-label-sm text-on-surface-variant">89 days</span>
+</td>
+<td class="table-cell text-right">
+<button class="btn-icon-small" title="Renew"><span class="material-symbols-outlined text-[18px]">autorenew</span></button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="table-cell font-mono text-on-surface-variant text-[12px]">api.example.com</td>
+<td class="table-cell">
+<span class="font-label-sm text-label-sm text-[#F59E0B]">12 days</span>
+</td>
+<td class="table-cell text-right">
+<button class="text-primary hover:text-primary-fixed-dim font-label-md text-label-md transition-colors">Renew</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="table-cell font-mono text-on-surface-variant text-[12px] border-b-0">admin.example.com</td>
+<td class="table-cell border-b-0">
+<span class="font-label-sm text-label-sm text-on-surface-variant">45 days</span>
+</td>
+<td class="table-cell text-right border-b-0">
+<button class="btn-icon-small" title="Renew"><span class="material-symbols-outlined text-[18px]">autorenew</span></button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</div>
+<!-- Services & Sites Column -->
+<div class="space-y-stack-lg">
+<!-- Systemd Services -->
+<section class="card-base overflow-hidden p-0 flex flex-col">
+<div class="p-4 border-b border-outline-variant flex justify-between items-center bg-surface-bright">
+<h3 class="font-headline-sm text-headline-sm text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">settings_system_daydream</span>
+                                    Systemd Services
+                                </h3>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr>
+<th class="table-header">Service Name</th>
+<th class="table-header">State</th>
+<th class="table-header text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="bg-surface-container-lowest">
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="table-cell font-mono text-on-surface text-[12px]">docker.service</td>
+<td class="table-cell">
+<div class="flex items-center gap-2">
+<div class="status-dot-success"></div>
+<span class="text-[12px] text-on-surface-variant">active (running)</span>
+</div>
+</td>
+<td class="table-cell text-right">
+<div class="flex justify-end gap-1">
+<button class="btn-icon-small" title="Restart"><span class="material-symbols-outlined text-[18px]">restart_alt</span></button>
+<button class="btn-icon-small" title="Stop"><span class="material-symbols-outlined text-[18px]">stop_circle</span></button>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="table-cell font-mono text-on-surface text-[12px]">postgresql.service</td>
+<td class="table-cell">
+<div class="flex items-center gap-2">
+<div class="status-dot-success"></div>
+<span class="text-[12px] text-on-surface-variant">active (running)</span>
+</div>
+</td>
+<td class="table-cell text-right">
+<div class="flex justify-end gap-1">
+<button class="btn-icon-small" title="Restart"><span class="material-symbols-outlined text-[18px]">restart_alt</span></button>
+<button class="btn-icon-small" title="Stop"><span class="material-symbols-outlined text-[18px]">stop_circle</span></button>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="table-cell font-mono text-on-surface text-[12px] border-b-0">redis.service</td>
+<td class="table-cell border-b-0">
+<div class="flex items-center gap-2">
+<div class="status-dot-danger"></div>
+<span class="text-[12px] text-error">inactive (dead)</span>
+</div>
+</td>
+<td class="table-cell text-right border-b-0">
+<div class="flex justify-end gap-1">
+<button class="btn-icon-small" title="Start"><span class="material-symbols-outlined text-[18px]">play_circle</span></button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- Nginx Sites -->
+<section class="card-base overflow-hidden p-0 flex flex-col">
+<div class="p-4 border-b border-outline-variant flex justify-between items-center bg-surface-bright">
+<h3 class="font-headline-sm text-headline-sm text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">language</span>
+                                    Nginx Sites
+                                </h3>
+<button class="btn-secondary text-[12px] py-1 px-2 h-auto"><span class="material-symbols-outlined text-[14px]">refresh</span> Reload Nginx</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr>
+<th class="table-header">Site Name</th>
+<th class="table-header">Status</th>
+<th class="table-header text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="bg-surface-container-lowest">
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="table-cell font-mono text-on-surface text-[12px]">example.com.conf</td>
+<td class="table-cell">
+<span class="status-badge-neutral text-[10px]">Enabled</span>
+</td>
+<td class="table-cell text-right">
+<button class="btn-icon-small" title="Test Config"><span class="material-symbols-outlined text-[18px]">fact_check</span></button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="table-cell font-mono text-on-surface text-[12px] border-b-0">api.example.com.conf</td>
+<td class="table-cell border-b-0">
+<span class="status-badge-neutral text-[10px]">Enabled</span>
+</td>
+<td class="table-cell text-right border-b-0">
+<button class="btn-icon-small" title="Test Config"><span class="material-symbols-outlined text-[18px]">fact_check</span></button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

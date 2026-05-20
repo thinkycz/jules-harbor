@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Servers - Harbor</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "background": "#f7f9fb",
+                        "on-secondary-fixed": "#0b1c30",
+                        "outline-variant": "#c3c6d7",
+                        "inverse-surface": "#2d3133",
+                        "on-secondary-fixed-variant": "#38485d",
+                        "tertiary": "#943700",
+                        "on-tertiary-container": "#ffede6",
+                        "on-surface-variant": "#434655",
+                        "on-error-container": "#93000a",
+                        "surface-bright": "#f7f9fb",
+                        "surface-container-highest": "#e0e3e5",
+                        "on-error": "#ffffff",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "surface-container-low": "#f2f4f6",
+                        "tertiary-fixed": "#ffdbcd",
+                        "on-primary-fixed": "#00174b",
+                        "on-tertiary-fixed": "#360f00",
+                        "error": "#ba1a1a",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "surface-dim": "#d8dadc",
+                        "surface-container-high": "#e6e8ea",
+                        "outline": "#737686",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-container": "#54647a",
+                        "on-surface": "#191c1e",
+                        "on-background": "#191c1e",
+                        "tertiary-fixed-dim": "#ffb596",
+                        "secondary-container": "#d0e1fb",
+                        "surface-variant": "#e0e3e5",
+                        "surface-container": "#eceef0",
+                        "surface": "#f7f9fb",
+                        "inverse-on-surface": "#eff1f3",
+                        "tertiary-container": "#bc4800",
+                        "secondary-fixed-dim": "#b7c8e1",
+                        "secondary-fixed": "#d3e4fe",
+                        "primary-container": "#2563eb",
+                        "surface-tint": "#0053db",
+                        "on-tertiary-fixed-variant": "#7d2d00",
+                        "secondary": "#505f76",
+                        "inverse-primary": "#b4c5ff",
+                        "primary": "#004ac6",
+                        "primary-fixed": "#dbe1ff",
+                        "on-secondary": "#ffffff",
+                        "on-primary-container": "#eeefff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "sidebar-width": "260px",
+                        "stack-sm": "8px",
+                        "base": "4px",
+                        "container-padding": "24px",
+                        "stack-md": "16px",
+                        "stack-lg": "24px",
+                        "gutter": "16px"
+                    },
+                    "fontFamily": {
+                        "body-sm": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "mono": ["ui-monospace", "SFMono-Regular", "Menlo", "Monaco", "Consolas", "Liberation Mono", "Courier New", "monospace"],
+                        "body-md": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+                        "headline-sm": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+                        "mono": ["13px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "label-sm": ["11px", { "lineHeight": "14px", "fontWeight": "500" }],
+                        "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+                        "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "headline-md": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen">
+<!-- SideNavBar -->
+<nav class="w-sidebar-width h-screen fixed left-0 top-0 bg-surface dark:bg-surface-container-low border-r border-outline-variant dark:border-outline flex flex-col py-container-padding z-50">
+<div class="px-container-padding mb-stack-lg">
+<div class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed">Harbor</div>
+<div class="font-body-sm text-body-sm text-secondary dark:text-on-surface-variant mt-1">Infrastructure Control</div>
+</div>
+<div class="flex flex-col flex-1">
+<a class="text-secondary dark:text-on-secondary-fixed-variant flex items-center gap-stack-md py-stack-sm px-container-padding hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors duration-200 cursor-pointer active:opacity-80 font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">dashboard</span>
+                Dashboard
+            </a>
+<a class="bg-secondary-container dark:bg-on-secondary-fixed-variant text-primary dark:text-primary-fixed-dim border-l-2 border-primary dark:border-primary-fixed-dim flex items-center gap-stack-md py-stack-sm px-container-padding hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors duration-200 cursor-pointer active:opacity-80 font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dns</span>
+                Servers
+            </a>
+<a class="text-secondary dark:text-on-secondary-fixed-variant flex items-center gap-stack-md py-stack-sm px-container-padding hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors duration-200 cursor-pointer active:opacity-80 font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">folder</span>
+                Projects
+            </a>
+<a class="text-secondary dark:text-on-secondary-fixed-variant flex items-center gap-stack-md py-stack-sm px-container-padding hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors duration-200 cursor-pointer active:opacity-80 font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">terminal</span>
+                Operations
+            </a>
+<a class="text-secondary dark:text-on-secondary-fixed-variant flex items-center gap-stack-md py-stack-sm px-container-padding hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors duration-200 cursor-pointer active:opacity-80 font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">settings</span>
+                Settings
+            </a>
+</div>
+<div class="px-container-padding mt-auto">
+<button class="w-full bg-surface-container-lowest border border-outline-variant text-secondary font-label-md text-label-md py-2 rounded-lg hover:bg-surface-container-highest transition-colors">Upgrade Plan</button>
+</div>
+</nav>
+<!-- TopAppBar -->
+<header class="flex justify-between items-center h-16 px-container-padding ml-sidebar-width w-[calc(100%-260px)] bg-surface-bright dark:bg-surface-container border-b border-outline-variant dark:border-outline top-0 sticky z-40">
+<div class="flex items-center gap-stack-md">
+<div class="font-headline-sm text-headline-sm text-on-surface">Servers</div>
+</div>
+<div class="flex items-center gap-stack-md">
+<button class="text-on-surface-variant hover:bg-surface-container-highest dark:hover:bg-inverse-surface rounded-lg transition-all p-2 flex items-center justify-center scale-95 active:scale-100 duration-150">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:bg-surface-container-highest dark:hover:bg-inverse-surface rounded-lg transition-all p-2 flex items-center justify-center scale-95 active:scale-100 duration-150">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">help_outline</span>
+</button>
+<div class="w-px h-6 bg-outline-variant mx-2"></div>
+<button class="bg-surface-container-lowest border border-outline-variant text-secondary font-label-md text-label-md px-4 py-2 rounded-lg hover:bg-surface-container-highest transition-colors">Deploy</button>
+<button class="bg-primary-container text-on-primary font-label-md text-label-md px-4 py-2 rounded-lg hover:bg-primary transition-colors">Add Server</button>
+<img alt="Admin Avatar" class="w-8 h-8 rounded-full ml-stack-sm object-cover" data-alt="A small circular avatar image showing a professional, minimalist profile portrait of a system administrator against a clean blue background, fitting a sleek corporate dashboard aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWM7IvL4FwdkXlqaGneEdtkBrEWxPGmdahuUHnmZ442eUWZEEwG179Sf5M1aZrvaJc63xjQqIbcOowKP0qtc3zpabhyXuDI6da7LvjxjG4Gff9p8LhabczEgAQTiDCXrhUiIQwEwkFknyXOl_BtnTiMVgavjQNP2slT4mNl9QBmNIjpvVH_si9NnCmTqYWBzHqWRDo7934vdiVfUpK2SzLzCdrScsPNOTDcsAsevLEnnOu6Ef6XA5aFQ9sBByp3O9Uw4nVK3DyH0bf"/>
+</div>
+</header>
+<!-- Main Content -->
+<main class="ml-sidebar-width min-h-[calc(100vh-64px)] p-container-padding pb-32">
+<!-- Controls Bar -->
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-stack-lg gap-stack-md">
+<div class="relative w-full md:w-96">
+<span class="material-symbols-outlined absolute left-3 top-2.5 text-outline text-[20px]">search</span>
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg pl-10 pr-4 py-2 font-body-sm text-body-sm text-on-surface focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/10 transition-all placeholder:text-outline" placeholder="Search by name, IP, or tags..." type="text"/>
+</div>
+<div class="flex gap-stack-sm w-full md:w-auto">
+<select class="bg-surface-container-lowest border border-outline-variant rounded-lg px-3 py-2 font-body-sm text-body-sm text-on-surface focus:outline-none focus:border-primary-container appearance-none flex-1 md:flex-none">
+<option value="">All Environments</option>
+<option value="prod">Production</option>
+<option value="staging">Staging</option>
+<option value="dev">Development</option>
+</select>
+<select class="bg-surface-container-lowest border border-outline-variant rounded-lg px-3 py-2 font-body-sm text-body-sm text-on-surface focus:outline-none focus:border-primary-container appearance-none flex-1 md:flex-none">
+<option value="">Status: All</option>
+<option value="online">Online</option>
+<option value="offline">Offline</option>
+<option value="warning">Warning</option>
+</select>
+</div>
+</div>
+<!-- Data Table Card -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden flex flex-col">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low border-b border-outline-variant">
+<th class="px-4 py-3 font-label-md text-label-md text-secondary whitespace-nowrap">Server Name</th>
+<th class="px-4 py-3 font-label-md text-label-md text-secondary whitespace-nowrap">IP / Host</th>
+<th class="px-4 py-3 font-label-md text-label-md text-secondary whitespace-nowrap">Environment</th>
+<th class="px-4 py-3 font-label-md text-label-md text-secondary whitespace-nowrap">OS Version</th>
+<th class="px-4 py-3 font-label-md text-label-md text-secondary whitespace-nowrap w-64">Resources (CPU / RAM / Disk)</th>
+<th class="px-4 py-3 font-label-md text-label-md text-secondary whitespace-nowrap">Status</th>
+<th class="px-4 py-3 font-label-md text-label-md text-secondary whitespace-nowrap text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="font-body-md text-body-md text-on-surface">
+<!-- Row 1 -->
+<tr class="border-b border-outline-variant hover:bg-surface-bright transition-colors group">
+<td class="px-4 py-3 whitespace-nowrap">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-[#10B981]"></div>
+<span class="font-semibold">web-prod-01</span>
+</div>
+</td>
+<td class="px-4 py-3 whitespace-nowrap text-secondary font-mono text-mono">192.168.1.101</td>
+<td class="px-4 py-3 whitespace-nowrap text-secondary">Production</td>
+<td class="px-4 py-3 whitespace-nowrap text-secondary">Ubuntu 22.04 LTS</td>
+<td class="px-4 py-3">
+<div class="flex flex-col gap-1.5 w-full max-w-[200px]">
+<div class="flex items-center gap-2">
+<div class="w-8 font-label-sm text-label-sm text-outline">CPU</div>
+<div class="h-1.5 flex-1 bg-surface-container-highest rounded-full overflow-hidden"><div class="h-full bg-primary-container w-[45%]"></div></div>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-8 font-label-sm text-label-sm text-outline">RAM</div>
+<div class="h-1.5 flex-1 bg-surface-container-highest rounded-full overflow-hidden"><div class="h-full bg-[#10B981] w-[62%]"></div></div>
+</div>
+</div>
+</td>
+<td class="px-4 py-3 whitespace-nowrap">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-label-sm font-label-sm bg-[#ECFDF5] text-[#10B981]">Online</span>
+</td>
+<td class="px-4 py-3 whitespace-nowrap text-right">
+<div class="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="text-secondary hover:text-primary-container p-1 rounded hover:bg-surface-container-highest transition-colors"><span class="material-symbols-outlined text-[18px]">radar</span></button>
+<button class="text-secondary hover:text-primary-container p-1 rounded hover:bg-surface-container-highest transition-colors"><span class="material-symbols-outlined text-[18px]">open_in_new</span></button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="border-b border-outline-variant hover:bg-surface-bright transition-colors group">
+<td class="px-4 py-3 whitespace-nowrap">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-[#10B981]"></div>
+<span class="font-semibold">db-main-01</span>
+</div>
+</td>
+<td class="px-4 py-3 whitespace-nowrap text-secondary font-mono text-mono">10.0.5.22</td>
+<td class="px-4 py-3 whitespace-nowrap text-secondary">Production</td>
+<td class="px-4 py-3 whitespace-nowrap text-secondary">Ubuntu 22.04 LTS</td>
+<td class="px-4 py-3">
+<div class="flex flex-col gap-1.5 w-full max-w-[200px]">
+<div class="flex items-center gap-2">
+<div class="w-8 font-label-sm text-label-sm text-outline">CPU</div>
+<div class="h-1.5 flex-1 bg-surface-container-highest rounded-full overflow-hidden"><div class="h-full bg-[#F59E0B] w-[85%]"></div></div>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-8 font-label-sm text-label-sm text-outline">RAM</div>
+<div class="h-1.5 flex-1 bg-surface-container-highest rounded-full overflow-hidden"><div class="h-full bg-[#EF4444] w-[92%]"></div></div>
+</div>
+</div>
+</td>
+<td class="px-4 py-3 whitespace-nowrap">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-label-sm font-label-sm bg-[#FFFBEB] text-[#D97706]">High Load</span>
+</td>
+<td class="px-4 py-3 whitespace-nowrap text-right">
+<div class="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="text-secondary hover:text-primary-container p-1 rounded hover:bg-surface-container-highest transition-colors"><span class="material-symbols-outlined text-[18px]">radar</span></button>
+<button class="text-secondary hover:text-primary-container p-1 rounded hover:bg-surface-container-highest transition-colors"><span class="material-symbols-outlined text-[18px]">open_in_new</span></button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="border-b border-outline-variant hover:bg-surface-bright transition-colors group">
+<td class="px-4 py-3 whitespace-nowrap">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-[#EF4444]"></div>
+<span class="font-semibold">cache-redis-02</span>
+</div>
+</td>
+<td class="px-4 py-3 whitespace-nowrap text-secondary font-mono text-mono">10.0.2.15</td>
+<td class="px-4 py-3 whitespace-nowrap text-secondary">Staging</td>
+<td class="px-4 py-3 whitespace-nowrap text-secondary">Ubuntu 20.04 LTS</td>
+<td class="px-4 py-3">
+<div class="flex flex-col gap-1.5 w-full max-w-[200px]">
+<div class="flex items-center gap-2">
+<div class="w-8 font-label-sm text-label-sm text-outline">CPU</div>
+<div class="h-1.5 flex-1 bg-surface-container-highest rounded-full overflow-hidden"><div class="h-full bg-outline-variant w-[0%]"></div></div>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-8 font-label-sm text-label-sm text-outline">RAM</div>
+<div class="h-1.5 flex-1 bg-surface-container-highest rounded-full overflow-hidden"><div class="h-full bg-outline-variant w-[0%]"></div></div>
+</div>
+</div>
+</td>
+<td class="px-4 py-3 whitespace-nowrap">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-label-sm font-label-sm bg-[#FEF2F2] text-[#DC2626]">Offline</span>
+</td>
+<td class="px-4 py-3 whitespace-nowrap text-right">
+<div class="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="text-secondary hover:text-primary-container p-1 rounded hover:bg-surface-container-highest transition-colors"><span class="material-symbols-outlined text-[18px]">radar</span></button>
+<button class="text-secondary hover:text-primary-container p-1 rounded hover:bg-surface-container-highest transition-colors"><span class="material-symbols-outlined text-[18px]">open_in_new</span></button>
+</div>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-bright transition-colors group">
+<td class="px-4 py-3 whitespace-nowrap">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-[#10B981]"></div>
+<span class="font-semibold">worker-node-alpha</span>
+</div>
+</td>
+<td class="px-4 py-3 whitespace-nowrap text-secondary font-mono text-mono">192.168.1.205</td>
+<td class="px-4 py-3 whitespace-nowrap text-secondary">Development</td>
+<td class="px-4 py-3 whitespace-nowrap text-secondary">Ubuntu 24.04 LTS</td>
+<td class="px-4 py-3">
+<div class="flex flex-col gap-1.5 w-full max-w-[200px]">
+<div class="flex items-center gap-2">
+<div class="w-8 font-label-sm text-label-sm text-outline">CPU</div>
+<div class="h-1.5 flex-1 bg-surface-container-highest rounded-full overflow-hidden"><div class="h-full bg-primary-container w-[15%]"></div></div>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-8 font-label-sm text-label-sm text-outline">RAM</div>
+<div class="h-1.5 flex-1 bg-surface-container-highest rounded-full overflow-hidden"><div class="h-full bg-primary-container w-[22%]"></div></div>
+</div>
+</div>
+</td>
+<td class="px-4 py-3 whitespace-nowrap">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-label-sm font-label-sm bg-[#ECFDF5] text-[#10B981]">Online</span>
+</td>
+<td class="px-4 py-3 whitespace-nowrap text-right">
+<div class="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="text-secondary hover:text-primary-container p-1 rounded hover:bg-surface-container-highest transition-colors"><span class="material-symbols-outlined text-[18px]">radar</span></button>
+<button class="text-secondary hover:text-primary-container p-1 rounded hover:bg-surface-container-highest transition-colors"><span class="material-symbols-outlined text-[18px]">open_in_new</span></button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination Footer -->
+<div class="bg-surface-container-low border-t border-outline-variant px-4 py-3 flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-secondary">Showing 1 to 4 of 42 servers</span>
+<div class="flex gap-1">
+<button class="p-1 rounded text-outline hover:text-on-surface hover:bg-surface-container-highest transition-colors disabled:opacity-50"><span class="material-symbols-outlined text-[20px]">chevron_left</span></button>
+<button class="p-1 rounded text-on-surface hover:bg-surface-container-highest transition-colors"><span class="material-symbols-outlined text-[20px]">chevron_right</span></button>
+</div>
+</div>
+</div>
+</main>
+</body></html>

@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Harbor - Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "background": "#f7f9fb",
+                      "on-secondary-fixed": "#0b1c30",
+                      "outline-variant": "#c3c6d7",
+                      "inverse-surface": "#2d3133",
+                      "on-secondary-fixed-variant": "#38485d",
+                      "tertiary": "#943700",
+                      "on-tertiary-container": "#ffede6",
+                      "on-surface-variant": "#434655",
+                      "on-error-container": "#93000a",
+                      "surface-bright": "#f7f9fb",
+                      "surface-container-highest": "#e0e3e5",
+                      "on-error": "#ffffff",
+                      "primary-fixed-dim": "#b4c5ff",
+                      "surface-container-low": "#f2f4f6",
+                      "tertiary-fixed": "#ffdbcd",
+                      "on-primary-fixed": "#00174b",
+                      "on-tertiary-fixed": "#360f00",
+                      "error": "#ba1a1a",
+                      "surface-container-lowest": "#ffffff",
+                      "on-primary": "#ffffff",
+                      "error-container": "#ffdad6",
+                      "on-primary-fixed-variant": "#003ea8",
+                      "surface-dim": "#d8dadc",
+                      "surface-container-high": "#e6e8ea",
+                      "outline": "#737686",
+                      "on-tertiary": "#ffffff",
+                      "on-secondary-container": "#54647a",
+                      "on-surface": "#191c1e",
+                      "on-background": "#191c1e",
+                      "tertiary-fixed-dim": "#ffb596",
+                      "secondary-container": "#d0e1fb",
+                      "surface-variant": "#e0e3e5",
+                      "surface-container": "#eceef0",
+                      "surface": "#f7f9fb",
+                      "inverse-on-surface": "#eff1f3",
+                      "tertiary-container": "#bc4800",
+                      "secondary-fixed-dim": "#b7c8e1",
+                      "secondary-fixed": "#d3e4fe",
+                      "primary-container": "#2563eb",
+                      "surface-tint": "#0053db",
+                      "on-tertiary-fixed-variant": "#7d2d00",
+                      "secondary": "#505f76",
+                      "inverse-primary": "#b4c5ff",
+                      "primary": "#004ac6",
+                      "primary-fixed": "#dbe1ff",
+                      "on-secondary": "#ffffff",
+                      "on-primary-container": "#eeefff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "sidebar-width": "260px",
+                      "stack-sm": "8px",
+                      "base": "4px",
+                      "container-padding": "24px",
+                      "stack-md": "16px",
+                      "stack-lg": "24px",
+                      "gutter": "16px"
+              },
+              "fontFamily": {
+                      "body-sm": [
+                              "Inter"
+                      ],
+                      "headline-sm": [
+                              "Inter"
+                      ],
+                      "mono": [
+                              "jetbrainsMono"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "label-sm": [
+                              "Inter"
+                      ],
+                      "label-md": [
+                              "Inter"
+                      ],
+                      "headline-lg": [
+                              "Inter"
+                      ],
+                      "headline-md": [
+                              "Inter"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "body-sm": [
+                              "13px",
+                              {
+                                      "lineHeight": "18px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-sm": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "mono": [
+                              "13px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-sm": [
+                              "11px",
+                              {
+                                      "lineHeight": "14px",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "label-md": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.02em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-lg": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-md": [
+                              "20px",
+                              {
+                                      "lineHeight": "28px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-lg": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+        .material-symbols-outlined {
+          font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+      </style>
+</head>
+<body class="bg-background text-on-surface min-h-screen flex">
+<!-- SideNavBar -->
+<aside class="w-sidebar-width h-screen fixed left-0 top-0 bg-surface dark:bg-surface-container-low border-r border-outline-variant dark:border-outline flex flex-col py-container-padding z-50">
+<div class="px-container-padding mb-8">
+<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed">Harbor</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Infrastructure Control</p>
+</div>
+<nav class="flex-1 flex flex-col gap-1 px-container-padding font-body-md text-body-md">
+<!-- Active Tab: Dashboard -->
+<a class="bg-secondary-container dark:bg-on-secondary-fixed-variant text-primary dark:text-primary-fixed-dim border-l-2 border-primary dark:border-primary-fixed-dim flex items-center gap-stack-md py-stack-sm px-container-padding -ml-container-padding pl-[calc(24px-2px)] cursor-pointer active:opacity-80 transition-opacity" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+                Dashboard
+            </a>
+<a class="text-secondary dark:text-on-secondary-fixed-variant flex items-center gap-stack-md py-stack-sm cursor-pointer hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors duration-200 active:opacity-80 transition-opacity" href="#">
+<span class="material-symbols-outlined">dns</span>
+                Servers
+            </a>
+<a class="text-secondary dark:text-on-secondary-fixed-variant flex items-center gap-stack-md py-stack-sm cursor-pointer hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors duration-200 active:opacity-80 transition-opacity" href="#">
+<span class="material-symbols-outlined">folder</span>
+                Projects
+            </a>
+<a class="text-secondary dark:text-on-secondary-fixed-variant flex items-center gap-stack-md py-stack-sm cursor-pointer hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors duration-200 active:opacity-80 transition-opacity" href="#">
+<span class="material-symbols-outlined">terminal</span>
+                Operations
+            </a>
+<a class="text-secondary dark:text-on-secondary-fixed-variant flex items-center gap-stack-md py-stack-sm cursor-pointer hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors duration-200 active:opacity-80 transition-opacity" href="#">
+<span class="material-symbols-outlined">settings</span>
+                Settings
+            </a>
+</nav>
+<div class="px-container-padding mt-auto">
+<button class="w-full bg-white border border-outline-variant text-secondary font-body-md text-body-md py-2 rounded flex justify-center items-center gap-2 hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined" style="font-size: 18px;">upgrade</span>
+                Upgrade Plan
+            </button>
+</div>
+</aside>
+<!-- Main Content Area Wrapper -->
+<div class="flex-1 ml-sidebar-width flex flex-col min-h-screen">
+<!-- TopAppBar -->
+<header class="docked full-width top-0 sticky z-40 bg-surface-bright dark:bg-surface-container border-b border-outline-variant dark:border-outline flex justify-between items-center h-16 px-container-padding">
+<div class="flex items-center gap-4">
+<!-- Mobile menu trigger (hidden on md) -->
+<button class="md:hidden text-on-surface-variant">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Dashboard</h2>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden sm:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[20px]">search</span>
+<input class="pl-10 pr-4 py-1.5 bg-surface border border-outline-variant rounded-lg font-body-sm text-body-sm text-on-surface focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/10 transition-all w-64" placeholder="Search servers, projects..." type="text"/>
+</div>
+<div class="flex items-center gap-2">
+<button class="text-on-surface-variant dark:text-on-surface hover:bg-surface-container-highest dark:hover:bg-inverse-surface rounded-lg transition-all p-2 scale-95 active:scale-100 transition-transform duration-150 flex items-center justify-center">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-on-surface-variant dark:text-on-surface hover:bg-surface-container-highest dark:hover:bg-inverse-surface rounded-lg transition-all p-2 scale-95 active:scale-100 transition-transform duration-150 flex items-center justify-center">
+<span class="material-symbols-outlined">help_outline</span>
+</button>
+</div>
+<div class="h-8 w-px bg-outline-variant mx-2"></div>
+<div class="flex items-center gap-3">
+<button class="bg-white border border-outline-variant text-secondary font-label-md text-label-md px-4 py-1.5 rounded flex items-center gap-2 hover:bg-surface-container-low transition-colors hidden md:flex">
+                        Deploy
+                    </button>
+<button class="bg-primary-container text-white font-label-md text-label-md px-4 py-1.5 rounded flex items-center gap-2 hover:bg-primary transition-colors">
+<span class="material-symbols-outlined" style="font-size: 18px;">add</span>
+                        Add Server
+                    </button>
+<img alt="Admin Avatar" class="w-8 h-8 rounded-full border border-outline-variant ml-2 cursor-pointer" data-alt="A small, professional headshot photo of an administrator, used as a profile avatar in the top right navigation. The photo is well-lit, showing a person with a neutral, approachable expression against a clean, light background. High quality and corporate appropriate." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCCwTO-mwM-7_yg1rPOB0yRrpoiULY1xK14m19bj-3HsjGXXl1-ThSy-2O7-Zd24iwnLCER5C8fe8zulq7TImF36xp8_bs5BjLbJz90Pvn6CNoa5oxshtZq-Qg5S4O4kWVA-UuqZg-w6kacFuWJeegRYPus81hN0wnjQSa0Nbk2gLZCAsBevA-luxZoNdZARuNqeit4ZtigG6OtmuT3NvhXnAd85xY3hYifyjl25wTv6Ab5pEKyEG4iDn_fpDzbxL3PajOyRNbnO4hA"/>
+</div>
+</div>
+</header>
+<!-- Canvas Content -->
+<main class="flex-1 p-container-padding overflow-y-auto">
+<!-- Summary Cards Row -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter mb-stack-lg">
+<!-- Card 1 -->
+<div class="bg-white border border-outline-variant rounded-lg p-stack-md flex flex-col justify-between">
+<div class="flex justify-between items-start mb-2">
+<span class="font-label-md text-label-md text-secondary uppercase tracking-wider">Servers Online</span>
+<div class="w-8 h-8 rounded-full bg-green-50 flex items-center justify-center">
+<span class="material-symbols-outlined text-green-600 text-[20px]">dns</span>
+</div>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="font-headline-lg text-headline-lg text-on-surface">4/5</span>
+<span class="font-body-sm text-body-sm text-green-600 flex items-center">
+<span class="w-2 h-2 rounded-full bg-green-500 mr-1"></span> 80% Healthy
+                        </span>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-white border border-outline-variant rounded-lg p-stack-md flex flex-col justify-between">
+<div class="flex justify-between items-start mb-2">
+<span class="font-label-md text-label-md text-secondary uppercase tracking-wider">Projects</span>
+<div class="w-8 h-8 rounded-full bg-blue-50 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary-container text-[20px]">folder</span>
+</div>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="font-headline-lg text-headline-lg text-on-surface">12</span>
+<span class="font-body-sm text-body-sm text-secondary">Active</span>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-white border border-outline-variant rounded-lg p-stack-md flex flex-col justify-between relative overflow-hidden">
+<div class="flex justify-between items-start mb-2">
+<span class="font-label-md text-label-md text-secondary uppercase tracking-wider">Certs Expiring</span>
+<div class="w-8 h-8 rounded-full bg-orange-50 flex items-center justify-center">
+<span class="material-symbols-outlined text-orange-600 text-[20px]">verified_user</span>
+</div>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="font-headline-lg text-headline-lg text-orange-600">2</span>
+<span class="font-body-sm text-body-sm text-orange-600">&lt; 7 Days</span>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="bg-white border border-outline-variant rounded-lg p-stack-md flex flex-col justify-between">
+<div class="flex justify-between items-start mb-2">
+<span class="font-label-md text-label-md text-secondary uppercase tracking-wider">Failed Operations</span>
+<div class="w-8 h-8 rounded-full bg-red-50 flex items-center justify-center">
+<span class="material-symbols-outlined text-error text-[20px]">error</span>
+</div>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="font-headline-lg text-headline-lg text-on-surface">0</span>
+<span class="font-body-sm text-body-sm text-secondary">Last 24h</span>
+</div>
+</div>
+</div>
+<!-- Bento Grid Layout for Main Content -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Needs Attention (Span 4) -->
+<div class="lg:col-span-4 flex flex-col gap-gutter">
+<div class="bg-white border border-outline-variant rounded-lg flex flex-col h-full">
+<div class="p-4 border-b border-outline-variant flex justify-between items-center bg-surface-container-low/50">
+<h3 class="font-headline-sm text-headline-sm text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-error text-[20px]">warning</span>
+                                Needs Attention
+                            </h3>
+<span class="bg-error-container text-on-error-container font-label-sm text-label-sm px-2 py-0.5 rounded-full">2 Alerts</span>
+</div>
+<div class="p-2 flex flex-col gap-1">
+<div class="p-3 bg-red-50/50 hover:bg-red-50 border border-red-100 rounded flex gap-3 items-start transition-colors cursor-pointer">
+<span class="material-symbols-outlined text-error mt-0.5" style="font-size: 18px;">storage</span>
+<div>
+<p class="font-body-sm text-body-sm font-medium text-on-surface">Server-01 disk at 90%</p>
+<p class="font-body-sm text-body-sm text-secondary mt-0.5 text-xs">Volume /dev/sda1 is critically low on space.</p>
+<p class="text-[10px] text-secondary mt-1 uppercase tracking-wider">10 mins ago</p>
+</div>
+</div>
+<div class="p-3 bg-orange-50/50 hover:bg-orange-50 border border-orange-100 rounded flex gap-3 items-start transition-colors cursor-pointer">
+<span class="material-symbols-outlined text-orange-600 mt-0.5" style="font-size: 18px;">security</span>
+<div>
+<p class="font-body-sm text-body-sm font-medium text-on-surface">Certs for domain.com expire in 3 days</p>
+<p class="font-body-sm text-body-sm text-secondary mt-0.5 text-xs">Let's Encrypt auto-renewal failed.</p>
+<p class="text-[10px] text-secondary mt-1 uppercase tracking-wider">2 hours ago</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Recent Deploys (Span 8) -->
+<div class="lg:col-span-8 bg-white border border-outline-variant rounded-lg flex flex-col">
+<div class="p-4 border-b border-outline-variant flex justify-between items-center">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Recent Deploys</h3>
+<button class="text-primary-container font-label-sm text-label-sm hover:underline">View All</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-lowest border-b border-outline-variant">
+<th class="py-3 px-4 font-label-md text-label-md text-secondary font-medium">Project</th>
+<th class="py-3 px-4 font-label-md text-label-md text-secondary font-medium">Branch</th>
+<th class="py-3 px-4 font-label-md text-label-md text-secondary font-medium">Time</th>
+<th class="py-3 px-4 font-label-md text-label-md text-secondary font-medium">Status</th>
+</tr>
+</thead>
+<tbody class="font-body-sm text-body-sm divide-y divide-outline-variant/50">
+<tr class="hover:bg-blue-50/30 transition-colors">
+<td class="py-2.5 px-4 font-medium text-on-surface flex items-center gap-2">
+<div class="w-6 h-6 rounded bg-surface-container flex items-center justify-center border border-outline-variant">
+<span class="material-symbols-outlined text-[14px] text-secondary">language</span>
+</div>
+                                        harbor-frontend
+                                    </td>
+<td class="py-2.5 px-4 text-secondary font-mono text-[12px]"><span class="material-symbols-outlined text-[14px] align-middle mr-1">call_split</span>main</td>
+<td class="py-2.5 px-4 text-secondary">Just now</td>
+<td class="py-2.5 px-4">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-green-50 text-green-700 font-label-sm text-label-sm border border-green-100">
+<span class="w-1.5 h-1.5 rounded-full bg-green-500"></span>
+                                            Success
+                                        </span>
+</td>
+</tr>
+<tr class="hover:bg-blue-50/30 transition-colors">
+<td class="py-2.5 px-4 font-medium text-on-surface flex items-center gap-2">
+<div class="w-6 h-6 rounded bg-surface-container flex items-center justify-center border border-outline-variant">
+<span class="material-symbols-outlined text-[14px] text-secondary">api</span>
+</div>
+                                        auth-service
+                                    </td>
+<td class="py-2.5 px-4 text-secondary font-mono text-[12px]"><span class="material-symbols-outlined text-[14px] align-middle mr-1">call_split</span>feat/oauth</td>
+<td class="py-2.5 px-4 text-secondary">45 mins ago</td>
+<td class="py-2.5 px-4">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-red-50 text-red-700 font-label-sm text-label-sm border border-red-100">
+<span class="w-1.5 h-1.5 rounded-full bg-red-500"></span>
+                                            Failed
+                                        </span>
+</td>
+</tr>
+<tr class="hover:bg-blue-50/30 transition-colors">
+<td class="py-2.5 px-4 font-medium text-on-surface flex items-center gap-2">
+<div class="w-6 h-6 rounded bg-surface-container flex items-center justify-center border border-outline-variant">
+<span class="material-symbols-outlined text-[14px] text-secondary">database</span>
+</div>
+                                        db-migrator
+                                    </td>
+<td class="py-2.5 px-4 text-secondary font-mono text-[12px]"><span class="material-symbols-outlined text-[14px] align-middle mr-1">call_split</span>release/v2</td>
+<td class="py-2.5 px-4 text-secondary">3 hours ago</td>
+<td class="py-2.5 px-4">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-green-50 text-green-700 font-label-sm text-label-sm border border-green-100">
+<span class="w-1.5 h-1.5 rounded-full bg-green-500"></span>
+                                            Success
+                                        </span>
+</td>
+</tr>
+<tr class="hover:bg-blue-50/30 transition-colors">
+<td class="py-2.5 px-4 font-medium text-on-surface flex items-center gap-2">
+<div class="w-6 h-6 rounded bg-surface-container flex items-center justify-center border border-outline-variant">
+<span class="material-symbols-outlined text-[14px] text-secondary">language</span>
+</div>
+                                        marketing-site
+                                    </td>
+<td class="py-2.5 px-4 text-secondary font-mono text-[12px]"><span class="material-symbols-outlined text-[14px] align-middle mr-1">call_split</span>main</td>
+<td class="py-2.5 px-4 text-secondary">Yesterday</td>
+<td class="py-2.5 px-4">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-green-50 text-green-700 font-label-sm text-label-sm border border-green-100">
+<span class="w-1.5 h-1.5 rounded-full bg-green-500"></span>
+                                            Success
+                                        </span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Recent Server Scans (Span 12) -->
+<div class="lg:col-span-12 bg-white border border-outline-variant rounded-lg flex flex-col mt-4">
+<div class="p-4 border-b border-outline-variant flex justify-between items-center">
+<h3 class="font-headline-sm text-headline-sm text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[20px]">radar</span>
+                            Recent Server Scans
+                        </h3>
+</div>
+<div class="p-2 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-2">
+<!-- Scan Item -->
+<div class="p-3 border border-outline-variant rounded bg-surface-container-lowest flex justify-between items-center hover:bg-surface-container-low/50 transition-colors cursor-default">
+<div class="flex items-center gap-3">
+<div class="w-2 h-2 rounded-full bg-green-500"></div>
+<div>
+<p class="font-body-sm text-body-sm font-medium text-on-surface">prod-web-01</p>
+<p class="text-[11px] text-secondary">Ubuntu 22.04 LTS</p>
+</div>
+</div>
+<span class="font-mono text-[11px] text-secondary">10:45 AM</span>
+</div>
+<!-- Scan Item -->
+<div class="p-3 border border-outline-variant rounded bg-surface-container-lowest flex justify-between items-center hover:bg-surface-container-low/50 transition-colors cursor-default">
+<div class="flex items-center gap-3">
+<div class="w-2 h-2 rounded-full bg-orange-500"></div>
+<div>
+<p class="font-body-sm text-body-sm font-medium text-on-surface">prod-db-master</p>
+<p class="text-[11px] text-secondary">PostgreSQL 14</p>
+</div>
+</div>
+<span class="font-mono text-[11px] text-secondary">10:30 AM</span>
+</div>
+<!-- Scan Item -->
+<div class="p-3 border border-outline-variant rounded bg-surface-container-lowest flex justify-between items-center hover:bg-surface-container-low/50 transition-colors cursor-default">
+<div class="flex items-center gap-3">
+<div class="w-2 h-2 rounded-full bg-green-500"></div>
+<div>
+<p class="font-body-sm text-body-sm font-medium text-on-surface">staging-api-01</p>
+<p class="text-[11px] text-secondary">Node.js 18</p>
+</div>
+</div>
+<span class="font-mono text-[11px] text-secondary">09:15 AM</span>
+</div>
+<!-- Scan Item -->
+<div class="p-3 border border-outline-variant rounded bg-surface-container-lowest flex justify-between items-center hover:bg-surface-container-low/50 transition-colors cursor-default">
+<div class="flex items-center gap-3">
+<div class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></div>
+<div>
+<p class="font-body-sm text-body-sm font-medium text-on-surface">dev-cache-01</p>
+<p class="text-[11px] text-secondary">Redis 6.2</p>
+</div>
+</div>
+<span class="font-mono text-[11px] text-error">Failed</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>
